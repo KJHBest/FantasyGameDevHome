@@ -56,6 +56,13 @@ export const GAMES = [
     play: { url: "https://loremarch-world.kjhbest.workers.dev/" },
   },
   {
+    id: "clean-villa", group: "main", shots: 5,
+    title: "뿅! 클린빌라", genre: "슬라임 청소 액션",
+    desc: "말랑한 젤리 슬라임 포무를 굴려 집 안 가득한 쓰레기를 꿀꺽 삼킵니다. 먹을수록 커져서 과자 봉지에서 신발, 쿠션, 빨래 더미까지 삼키게 됩니다. 풀빌라, 학교, 놀이터, 쇼핑몰, 유럽 마을에서 혼자 하거나 최대 4명이 겨룹니다.",
+    info: [["상태", "공개 · 무료"], ["기종", "웹 (PC, 태블릿, 폰)"], ["언어", "한국어, 영어"], ["조작", "WASD, 마우스, 터치"]],
+    play: { url: "https://pop-clean-villa.kjhbest.workers.dev/" },
+  },
+  {
     id: "slime", group: "kids", shots: 1,
     title: "말랑 슬라임 대모험", genre: "3D 놀이터 모험",
     desc: "말랑말랑한 슬라임이 되어 별조각을 모읍니다. 불, 물, 얼음으로 변신하고 놀이기구도 탑니다.",
