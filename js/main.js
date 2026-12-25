@@ -21,6 +21,19 @@ function el(tag, props = {}, ...kids) {
   return n;
 }
 
+/* ── 움직임 ──
+   첫 화면의 느린 도트 풍경은 기본으로 움직입니다. 화면 전환, 커서, 대사 타자 효과는
+   윈도우 등에서 애니메이션을 꺼 둔 사람에게는 쉬고, 설정에서 직접 켜면 함께 움직입니다. */
+let motion = store.get("motion"); // "on" | "off" | 고른 적 없음
+const uiMoves = () => (motion ? motion === "on" : !reduced.matches);
+function setMotion(v) {
+  if (v) store.set("motion", (motion = v));
+  root.dataset.motion = uiMoves() ? "on" : "off";
+  for (const b of document.querySelectorAll("[data-set-motion]")) b.setAttribute("aria-pressed", b.dataset.setMotion === (motion || "on"));
+  scene.setMotion(motion !== "off");
+}
+reduced.addEventListener("change", () => setMotion());
+
 /* ── 효과음 ── */
 let audio, soundOn = store.get("sound") === "on";
 function beep(...notes) {
@@ -172,7 +185,7 @@ function play(g) {
     fit();
     stage.firstChild.focus();
   };
-  if (reduced.matches) return open();
+  if (!uiMoves()) return open();
   const fx = el("div", { class: "encounter" }, ...Array.from({ length: 10 }, () => el("i")));
   document.body.append(fx);
   setTimeout(() => { open(); fx.remove(); }, 430);
@@ -192,7 +205,7 @@ $("#playerFull").onclick = () => (document.fullscreenElement ? document.exitFull
 if (!document.fullscreenEnabled) $("#playerFull").hidden = true;
 
 /* ── 설정 ── */
-const scene = startScene($("#scene"), reduced);
+const scene = startScene($("#scene"));
 function setTheme(t) {
   root.dataset.theme = t; store.set("theme", t);
   if (t === "neon" && !$("#neonFont")) document.head.append(el("link", { id: "neonFont", rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" }));
@@ -205,6 +218,7 @@ function setSound(on) {
 }
 for (const b of document.querySelectorAll("[data-set-theme]")) b.onclick = () => { setTheme(b.dataset.setTheme); sfx.ok(); };
 for (const b of document.querySelectorAll("[data-set-sound]")) b.onclick = () => { setSound(b.dataset.setSound === "on"); sfx.ok(); };
+for (const b of document.querySelectorAll("[data-set-motion]")) b.onclick = () => { setMotion(b.dataset.setMotion); sfx.ok(); };
 
 /* ── 대사 창 ── */
 const LINES = [
@@ -217,7 +231,7 @@ let line = 0, typer;
 function say(text) {
   clearInterval(typer);
   const t = $("#talkText");
-  if (reduced.matches) { t.textContent = text; return; }
+  if (!uiMoves()) { t.textContent = text; return; }
   let i = 0;
   typer = setInterval(() => { t.textContent = text.slice(0, ++i); if (i >= text.length) clearInterval(typer); }, 32);
 }
@@ -237,6 +251,7 @@ function route() {
 }
 setTheme(root.dataset.theme === "neon" ? "neon" : "fantasy");
 setSound(soundOn);
+setMotion();
 renderCommands();
 route();
 say(LINES[0]);

@@ -57,9 +57,9 @@ const GODDESS_PAL = {
 
 function rng(seed) { return () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646; }
 
-export function startScene(canvas, reduced) {
+export function startScene(canvas) {
   const ctx = canvas.getContext("2d");
-  let W, H, theme = "fantasy", back, stars = [], raf, last = 0, onScreen = true;
+  let W, H, theme = "fantasy", back, stars = [], raf, last = 0, onScreen = true, moving = true;
 
   // 움직이지 않는 배경은 한 번만 그려 둡니다.
   function paintBack() {
@@ -180,7 +180,7 @@ export function startScene(canvas, reduced) {
   function run() {
     cancelAnimationFrame(raf);
     if (!W) return;
-    if (reduced.matches || !onScreen || document.hidden) draw(last); else raf = requestAnimationFrame(loop);
+    if (!moving || !onScreen || document.hidden) draw(last); else raf = requestAnimationFrame(loop);
   }
   function resize() {
     const w = Math.ceil(canvas.clientWidth / PX), h = Math.ceil(canvas.clientHeight / PX);
@@ -191,7 +191,9 @@ export function startScene(canvas, reduced) {
   new ResizeObserver(resize).observe(canvas);
   new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; run(); }).observe(canvas);
   document.addEventListener("visibilitychange", run);
-  reduced.addEventListener("change", run);
   resize();
-  return { setTheme(t) { theme = t; if (W) { paintBack(); run(); } } };
+  return {
+    setTheme(t) { theme = t; if (W) { paintBack(); run(); } },
+    setMotion(on) { moving = on; run(); },
+  };
 }

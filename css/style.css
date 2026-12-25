@@ -212,6 +212,4 @@ footer a:hover { color: var(--accent); }
   .player-bar { padding: 4px 6px; }
   .player-bar button, .player-bar a { padding: 0 9px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before { animation: none !important; }
-}
+[data-motion="off"] *, [data-motion="off"] *::before { animation: none !important; }
