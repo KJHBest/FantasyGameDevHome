@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="crystal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FantasyGameDev — 게임 모음</title>
+<meta name="description" content="FantasyGameDev가 만든 게임을 한곳에서. 웹게임은 바로 플레이하고, 체험판은 내려받고, 정식판은 스팀에서 만나세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FantasyGameDev — 게임 모음">
+<meta property="og:description" content="웹게임은 바로 플레이, 체험판은 다운로드, 정식판은 스팀에서.">
+<meta property="og:image" content="https://kjhbest.github.io/FantasyGameDevHome/assets/og.jpg">
+<meta property="og:url" content="https://kjhbest.github.io/FantasyGameDevHome/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0f3c">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Galmuri11.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  try { document.documentElement.dataset.theme = localStorage.getItem("fgd-theme") || "crystal"; } catch {}
+</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="hero">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="logo">
+    <h1><span>Fantasy</span><span>Game Dev</span></h1>
+  </div>
+  <button class="win talk" id="talk" type="button" aria-label="다음 대사">
+    <span class="talk-text" id="talkText">어서 오세요, 모험가님. 플레이할 게임을 골라 주세요.</span>
+    <span class="talk-next" aria-hidden="true"></span>
+  </button>
+</header>
+
+<main class="menu">
+  <div class="side">
+    <nav class="win commands" id="commands" aria-label="게임 분류"></nav>
+    <section class="win config" aria-label="설정">
+      <h2>설정</h2>
+      <div class="opt" role="group" aria-label="창 테마">
+        <span>창 테마</span>
+        <button type="button" data-set-theme="crystal">크리스탈</button>
+        <button type="button" data-set-theme="neon">네온</button>
+      </div>
+      <div class="opt" role="group" aria-label="효과음">
+        <span>효과음</span>
+        <button type="button" data-set-sound="on">켜기</button>
+        <button type="button" data-set-sound="off">끄기</button>
+      </div>
+    </section>
+  </div>
+  <section class="win list" id="list" aria-label="게임 목록"></section>
+  <section class="win detail" id="detail" aria-label="게임 정보" tabindex="-1"></section>
+</main>
+
+<footer>
+  <nav aria-label="외부 링크">
+    <a href="https://jeremykim84.itch.io/" target="_blank" rel="noopener">itch.io</a>
+    <a href="https://store.steampowered.com/search/?developer=FantasyGameDev" target="_blank" rel="noopener">Steam</a>
+    <a href="https://github.com/KJHBest" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <p>© FantasyGameDev · 글꼴 Galmuri (SIL OFL 1.1)</p>
+</footer>
+
+<dialog class="player" id="player" aria-labelledby="playerTitle">
+  <div class="player-bar">
+    <h2 id="playerTitle"></h2>
+    <button type="button" id="playerFull">전체 화면</button>
+    <a id="playerOut" target="_blank" rel="noopener">새 창</a>
+    <button type="button" id="playerClose">닫기</button>
+  </div>
+  <div class="stage" id="stage"></div>
+</dialog>
+
+<noscript><p class="noscript">게임 목록을 보려면 자바스크립트가 필요합니다. <a href="https://jeremykim84.itch.io/">itch.io에서 보기</a></p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
