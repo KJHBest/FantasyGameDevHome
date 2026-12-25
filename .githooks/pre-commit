@@ -1,0 +1,2 @@
+#!/bin/sh
+node tools/stamp.mjs && git add index.html

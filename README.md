@@ -29,6 +29,14 @@ itch는 새 파일을 올리면 업로드 번호가 바뀌어서, 페이지의 �
 node tools/check-links.mjs --fix
 ```
 
+## 고친 내용이 바로 보이게 하기
+
+`js`와 `css` 주소에는 내용 지문(`?v=…`)이 붙어 있어서, 방문자가 예전 파일을 보지 않습니다. 커밋할 때 자동으로 갱신됩니다. 저장소를 새로 내려받은 PC에서는 한 번만 켜 주세요.
+
+```sh
+git config core.hooksPath .githooks
+```
+
 ## 링크로 바로 열기
 
 - 게임: `#succubus`, `#slime`처럼 `js/games.js`의 `id`
