@@ -22,7 +22,7 @@ const SPRITES = [
 ];
 
 const THEMES = {
-  crystal: {
+  fantasy: {
     sky: ["#070a2a", "#0f1448", "#1f2170", "#3f3391", "#74499f", "#b8639c"], far: "#2b2a72", mid: "#1b1c56", ground: "#101340", edge: "#3b46a0", star: "#dfe6ff",
   },
   neon: {
@@ -30,11 +30,14 @@ const THEMES = {
   },
 };
 
+const load = (src) => Object.assign(new Image(), { src });
+const GODDESS = { fantasy: load("assets/goddess.png"), neon: load("assets/goddess-neon.png") };
+
 function rng(seed) { return () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646; }
 
 export function startScene(canvas, reduced) {
   const ctx = canvas.getContext("2d");
-  let W, H, theme = "crystal", back, stars = [], raf, last = 0, onScreen = true;
+  let W, H, theme = "fantasy", back, stars = [], raf, last = 0, onScreen = true;
 
   // 움직이지 않는 배경은 한 번만 그려 둡니다.
   function paintBack() {
@@ -49,7 +52,7 @@ export function startScene(canvas, reduced) {
     }
     const r = rng(77);
     stars = Array.from({ length: Math.round(W / 3.5) }, () => [Math.floor(r() * W), Math.floor(r() * horizon * 0.7), r() * 6.28, r()]);
-    if (theme === "crystal") {
+    if (theme === "fantasy") {
       ridge(g, t.far, horizon - 8, 30, 41, 5); castle(g, Math.round(W * 0.16), horizon - 8, t.mid);
       ridge(g, t.mid, horizon + 6, 15, 19, 9);
     } else {
@@ -62,7 +65,7 @@ export function startScene(canvas, reduced) {
     for (let i = 0; i < W / 4; i++) {
       const x = Math.floor(q() * W), y = top + 2 + Math.floor(q() * 14);
       g.globalAlpha = 0.45; g.fillRect(x, y, theme === "neon" ? 9 : 2, 1); g.globalAlpha = 1;
-      if (theme === "crystal" && q() > 0.6) g.fillRect(x, top - 2, 1, 2);
+      if (theme === "fantasy" && q() > 0.6) g.fillRect(x, top - 2, 1, 2);
     }
     back = c;
   }
@@ -97,24 +100,23 @@ export function startScene(canvas, reduced) {
     }
   }
 
-  function crystal(cx, cy, h, time) {
-    const neon = theme === "neon", w = h * 0.36;
-    const shades = neon ? ["#ffb48a", "#ff8a4c", "#b04d1c", "#5e2a12"] : ["#ffffff", "#aee9ff", "#5aa4ee", "#3459c4"];
+  // 로고 위에 떠 있는 여신. 뒤로 빛이 번지고 빛 알갱이가 올라갑니다.
+  function goddess(time) {
+    const img = GODDESS[theme], x = Math.round(W / 2 - 40), y = Math.round(4 + Math.sin(time * 1.1) * 1.6);
+    ctx.fillStyle = theme === "neon" ? "#ff8a4c" : "#c9d8ff";
     for (let i = 5; i > 0; i--) {
-      ctx.globalAlpha = 0.055 + 0.012 * Math.sin(time * 1.6); ctx.fillStyle = shades[1];
-      const R = h * 0.28 * i;
-      for (let y = -R; y < R; y += 2) { const s = Math.sqrt(R * R - y * y); ctx.fillRect(Math.round(cx - s), Math.round(cy + y), Math.round(s * 2), 2); }
+      ctx.globalAlpha = 0.045 + 0.012 * Math.sin(time * 1.6);
+      const R = 13 * i, cy = y + 26;
+      for (let yy = -R; yy < R; yy++) { const s = Math.round(Math.sqrt(R * R - yy * yy)); ctx.fillRect(x + 40 - s, cy + yy, s * 2 + 1, 1); }
+    }
+    ctx.fillStyle = theme === "neon" ? "#ffd0b0" : "#fff3b8";
+    for (let i = 0; i < 14; i++) {
+      const life = (time * 0.12 + i * 0.37) % 1;
+      ctx.globalAlpha = Math.sin(life * Math.PI) * 0.9;
+      ctx.fillRect(Math.round(x + 40 + Math.sin(i * 2.4 + time * 0.3) * (18 + (i * 7) % 34)), Math.round(y + 72 - life * 70), 1, 1);
     }
     ctx.globalAlpha = 1;
-    for (let y = 0; y < h; y++) {
-      const v = y / h, half = w * (v < 0.28 ? v / 0.28 : v < 0.6 ? 1 : (1 - v) / 0.4) * 0.5 + 0.5, yy = Math.round(cy - h / 2 + y);
-      const edges = [-half, -half * 0.45, half * 0.25, half];
-      [shades[1], shades[0], shades[2]].forEach((c, i) => {
-        ctx.fillStyle = v > 0.6 && i === 1 ? shades[1] : v > 0.6 && i === 0 ? shades[2] : v > 0.6 ? shades[3] : c;
-        const a = Math.round(cx + edges[i]), b = Math.round(cx + edges[i + 1]);
-        ctx.fillRect(a, yy, Math.max(0, b - a), 1);
-      });
-    }
+    if (img.complete && img.naturalWidth) ctx.drawImage(img, x, y);
   }
 
   function sprite(sp, x, y, step) {
@@ -132,10 +134,7 @@ export function startScene(canvas, reduced) {
       if (big > 0.93) { ctx.globalAlpha *= 0.5; ctx.fillRect(x - 1, y, 3, 1); ctx.fillRect(x, y - 1, 1, 3); }
     }
     ctx.globalAlpha = 1;
-    const bob = Math.sin(time * 1.1) * 2.5;
-    if (W < 380) crystal(W / 2, H * 0.12 + bob, H * 0.15, time); // 좁은 화면에서는 로고 위에
-    else crystal(W * 0.86, H * 0.4 + bob, Math.min(H * 0.4, W * 0.2), time);
-    if (W >= 380) crystal(W * 0.075, H * 0.27 + Math.sin(time * 1.1 + 2) * 2, H * 0.13, time);
+    goddess(time);
     const top = H - Math.round(H * 0.2), gap = 21, span = W + gap * 7, lead = (time * 9 + W * 0.5) % span;
     SPRITES.forEach((sp, i) => {
       const x = Math.round(((lead - i * gap + span) % span) - 20), step = Math.floor(time * 4 + i * 0.5) % 2;
@@ -163,6 +162,7 @@ export function startScene(canvas, reduced) {
   new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; run(); }).observe(canvas);
   document.addEventListener("visibilitychange", run);
   reduced.addEventListener("change", run);
+  for (const img of Object.values(GODDESS)) img.addEventListener("load", run);
   resize();
   return { setTheme(t) { theme = t; if (W) { paintBack(); run(); } } };
 }

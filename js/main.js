@@ -235,7 +235,7 @@ function route() {
   if (FILTERS.some((f) => f[0] === h) && h !== filter) { filter = h; if (!visible().includes(current)) current = visible()[0]; }
   renderCommands(); renderList(); renderDetail(); closeSheet();
 }
-setTheme(root.dataset.theme === "neon" ? "neon" : "crystal");
+setTheme(root.dataset.theme === "neon" ? "neon" : "fantasy");
 setSound(soundOn);
 renderCommands();
 route();

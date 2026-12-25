@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="crystal">
+<html lang="ko" data-theme="fantasy">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,10 +12,10 @@
 <meta property="og:url" content="https://kjhbest.github.io/FantasyGameDevHome/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0f3c">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="preload" href="assets/fonts/Galmuri11.woff2" as="font" type="font/woff2" crossorigin>
 <script>
-  try { document.documentElement.dataset.theme = localStorage.getItem("fgd-theme") || "crystal"; } catch {}
+  try { document.documentElement.dataset.theme = localStorage.getItem("fgd-theme") === "neon" ? "neon" : "fantasy"; } catch {}
 </script>
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -38,7 +38,7 @@
       <h2>설정</h2>
       <div class="opt" role="group" aria-label="창 테마">
         <span>창 테마</span>
-        <button type="button" data-set-theme="crystal">크리스탈</button>
+        <button type="button" data-set-theme="fantasy">판타지</button>
         <button type="button" data-set-theme="neon">네온</button>
       </div>
       <div class="opt" role="group" aria-label="효과음">
