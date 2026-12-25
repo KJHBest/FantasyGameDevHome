@@ -30,8 +30,30 @@ const THEMES = {
   },
 };
 
-const load = (src) => Object.assign(new Image(), { src });
-const GODDESS = { fantasy: load("assets/goddess.png"), neon: load("assets/goddess-neon.png") };
+// SD 여신. 가운데 열부터 오른쪽 절반만 적고 좌우로 뒤집어 그립니다. (x: 날개, X: 날개 그늘)
+const GODDESS = [
+  "yyy.........",
+  "...y........",
+  "hhhy......x.",
+  "hhhh.....xx.",
+  "hssjj...xxx.",
+  "ssejj.xxxxX.",
+  "ssshjxxxxX..",
+  "sssjjxxxXX..",
+  "wwwjjxxxX...",
+  "swwdjxxX....",
+  "yyyjjXX.....",
+  "wwdjjX......",
+  "wwwd........",
+  "wwdwd.......",
+  "wwdwwd......",
+  "wdwwdw......",
+  "d.dd.d......",
+];
+const GODDESS_PAL = {
+  fantasy: { y: "#ffd35c", h: "#ffe493", j: "#e0a548", s: "#ffe0c8", e: "#3a4aa8", w: "#ffffff", d: "#b9c6f5", x: "#eaf1ff", X: "#8fa6ea", glow: "#c9d8ff", mote: "#fff3b8" },
+  neon: { y: "#ff8a4c", h: "#f3fbff", j: "#a5bcc8", s: "#ffe0cf", e: "#1b5a70", w: "#e9f2f7", d: "#7f9cac", x: "#9fe4f5", X: "#4a8ba0", glow: "#ff8a4c", mote: "#ffd0b0" },
+};
 
 function rng(seed) { return () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646; }
 
@@ -100,23 +122,31 @@ export function startScene(canvas, reduced) {
     }
   }
 
-  // 로고 위에 떠 있는 여신. 뒤로 빛이 번지고 빛 알갱이가 올라갑니다.
+  // 로고 위를 천천히 떠다니는 여신
   function goddess(time) {
-    const img = GODDESS[theme], x = Math.round(W / 2 - 40), y = Math.round(4 + Math.sin(time * 1.1) * 1.6);
-    ctx.fillStyle = theme === "neon" ? "#ff8a4c" : "#c9d8ff";
-    for (let i = 5; i > 0; i--) {
-      ctx.globalAlpha = 0.045 + 0.012 * Math.sin(time * 1.6);
-      const R = 13 * i, cy = y + 26;
-      for (let yy = -R; yy < R; yy++) { const s = Math.round(Math.sqrt(R * R - yy * yy)); ctx.fillRect(x + 40 - s, cy + yy, s * 2 + 1, 1); }
+    const pal = GODDESS_PAL[theme], flap = Math.floor(time * 2.5) % 2;
+    const cx = Math.round(W / 2 + Math.sin(time * 0.22) * Math.min(W * 0.2, 90));
+    const y = Math.round(H * 0.33 - (W < 254 ? 17 : 12) - 25 + Math.sin(time * 1.3) * 2);
+    ctx.fillStyle = pal.glow;
+    for (let i = 3; i > 0; i--) {
+      ctx.globalAlpha = 0.06;
+      const R = 7 * i;
+      for (let j = -R; j < R; j++) { const s = Math.round(Math.sqrt(R * R - j * j)); ctx.fillRect(cx - s, y + 8 + j, s * 2 + 1, 1); }
     }
-    ctx.fillStyle = theme === "neon" ? "#ffd0b0" : "#fff3b8";
-    for (let i = 0; i < 14; i++) {
-      const life = (time * 0.12 + i * 0.37) % 1;
+    ctx.fillStyle = pal.mote;
+    for (let i = 0; i < 6; i++) {
+      const life = (time * 0.2 + i * 0.37) % 1;
       ctx.globalAlpha = Math.sin(life * Math.PI) * 0.9;
-      ctx.fillRect(Math.round(x + 40 + Math.sin(i * 2.4 + time * 0.3) * (18 + (i * 7) % 34)), Math.round(y + 72 - life * 70), 1, 1);
+      ctx.fillRect(Math.round(cx + Math.sin(i * 2.4) * 11), Math.round(y + 14 + life * 9), 1, 1);
     }
     ctx.globalAlpha = 1;
-    if (img.complete && img.naturalWidth) ctx.drawImage(img, x, y);
+    GODDESS.forEach((row, j) => {
+      for (let i = 0; i < row.length; i++) {
+        if (row[i] === ".") continue;
+        const yy = y + j + (flap && /x/i.test(row[i]) && i > 6 ? 1 : 0);
+        ctx.fillStyle = pal[row[i]]; ctx.fillRect(cx + i, yy, 1, 1); ctx.fillRect(cx - i, yy, 1, 1);
+      }
+    });
   }
 
   function sprite(sp, x, y, step) {
@@ -162,7 +192,6 @@ export function startScene(canvas, reduced) {
   new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; run(); }).observe(canvas);
   document.addEventListener("visibilitychange", run);
   reduced.addEventListener("change", run);
-  for (const img of Object.values(GODDESS)) img.addEventListener("load", run);
   resize();
   return { setTheme(t) { theme = t; if (W) { paintBack(); run(); } } };
 }

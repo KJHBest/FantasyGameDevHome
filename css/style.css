@@ -62,9 +62,9 @@ button { background: none; border: 0; padding: 0; cursor: pointer; text-align: l
 }
 
 /* ── 첫 화면 ── */
-.hero { position: relative; height: clamp(464px, 58vh, 560px); }
+.hero { position: relative; height: clamp(380px, 56vh, 540px); }
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
-.logo { position: absolute; inset: 0 0 calc(20% + 46px) 0; display: grid; place-content: end center; padding: 0 20px; }
+.logo { position: absolute; inset: 0 0 34% 0; display: grid; place-content: center; padding: 0 20px; }
 h1 {
   font: 700 72px/1 var(--ui); display: flex; flex-wrap: wrap; justify-content: center; gap: 0 28px;
   text-align: center;

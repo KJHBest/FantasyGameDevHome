@@ -49,11 +49,11 @@ export const GAMES = [
     play: { itch: 21493904, w: 1280, h: 720 }, itch: ITCH + "dystopia-girls-countdown-visual-novel",
   },
   {
-    id: "cuteheroes", group: "main", shots: 1,
-    title: "귀여운 영웅 : 미르의 땅", genre: "픽셀 모험 RPG",
-    desc: "설원과 사막, 화산과 폐허가 이어지는 땅을 걷고, 모으고, 싸워서 마왕을 무찌르는 모험입니다. 게임패드로도 할 수 있습니다.",
-    info: [["상태", "공개 · 무료"], ["기종", "웹"]],
-    play: { itch: 21303004, w: 1280, h: 720 }, itch: ITCH + "cuteheroes",
+    id: "loremarch-world", group: "main", shots: 3,
+    title: "LOREMARCH WORLD", genre: "온라인 협동 오픈월드 RPG",
+    desc: "「귀여운 영웅 : 미르의 땅」의 온라인판입니다. 넓은 땅을 함께 걸으며 장비를 모으고 벼려, 마왕과 바다 너머의 전설에 맞섭니다. 투기장과 레이드도 있고, 혼자 시작할 수도 있습니다.",
+    info: [["상태", "공개 · 무료"], ["기종", "웹 (PC, 폰)"], ["언어", "영어, 한국어 (첫 화면 ⚙에서 변경)"], ["조작", "WASD, 마우스, 터치, 게임패드"]],
+    play: { url: "https://loremarch-world.kjhbest.workers.dev/" },
   },
   {
     id: "slime", group: "kids", shots: 1,
