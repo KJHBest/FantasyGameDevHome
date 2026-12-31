@@ -63,6 +63,13 @@ export const GAMES = [
     play: { url: "https://pop-clean-villa.kjhbest.workers.dev/" },
   },
   {
+    id: "skyforge", group: "main", shots: 4,
+    title: "SKYFORGE", genre: "메카 슈트 비행 시뮬레이션",
+    desc: "메카 슈트 AEGIS Mk.VII를 입고 노을 지는 하늘을 자유롭게 납니다. 뉴욕, 서울, 사막, 알프스·히말라야 가운데 골라 날 수 있고, 거리나 옥상에 내려 걸을 수도 있습니다. 서울에서는 한강 물속까지 들어갑니다.",
+    info: [["상태", "공개 · 무료"], ["기종", "웹 (PC, 태블릿, 폰)"], ["언어", "한국어"], ["조작", "WASD, 마우스, 터치"]],
+    play: { url: "https://skyforge-nyc.pages.dev/" },
+  },
+  {
     id: "slime", group: "kids", shots: 1,
     title: "말랑 슬라임 대모험", genre: "3D 놀이터 모험",
     desc: "말랑말랑한 슬라임이 되어 별조각을 모읍니다. 불, 물, 얼음으로 변신하고 놀이기구도 탑니다.",
