@@ -98,6 +98,13 @@ export const GAMES = [
     play: { url: PAGES + "dino-encyclopedia/" },
   },
   {
+    id: "pet-friends", group: "kids", shots: 5,
+    title: "몽실몽실 내 친구", genre: "강아지 · 고양이 돌보기",
+    desc: "강아지 8품종과 고양이 6품종 가운데 친구를 골라 이름을 지어 주고 함께 삽니다. 쓰다듬고, 밥을 주고, 씻기고, 공원을 산책하다 보면 점점 친해지고 어른으로 자랍니다. 벌도 없고 아픈 일도 없어 어린이가 혼자 놀기 좋습니다.",
+    info: [["상태", "공개 · 무료"], ["기종", "웹 (PC, 태블릿, 폰)"], ["언어", "한국어"], ["조작", "마우스, 터치"]],
+    play: { url: PAGES + "KidzPetFriends/" },
+  },
+  {
     id: "archmage", group: "lab", shots: 2,
     title: "Archmage : BattleSiege", genre: "뱀서라이크 디펜스",
     desc: "대마법사가 되어 몰려오는 적에게서 성을 지킵니다. 반응을 보려고 만든 한 스테이지짜리 시제품입니다.",
